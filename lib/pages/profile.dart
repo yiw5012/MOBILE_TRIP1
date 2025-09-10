@@ -195,7 +195,7 @@ class _ProfilePageState extends State<ProfilePage> {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('สำเร็จ'),
-          content: Text('ลบข้อมูลสำเร็จ'),
+          content: Text('อัพเดทข้อมูลสำเร็จ'),
           actions: [
             FilledButton(
               onPressed: () {
@@ -214,7 +214,7 @@ class _ProfilePageState extends State<ProfilePage> {
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('ผิดพลาด'),
-          content: Text('ลบข้อมูลไม่สำเร็จ'),
+          content: Text('อัพเดทข้อมูลไม่สำเร็จ'),
           actions: [
             FilledButton(
               onPressed: () {

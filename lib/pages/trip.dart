@@ -130,70 +130,68 @@ class _TripsPagesState extends State<TripsPages> {
               ],
             ),
           ),
-          FutureBuilder(
-            future: loadData,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState != ConnectionState.done) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              return Expanded(
-                child: ListView(
-                  children: trip_zone
-                      .map(
-                        (trips) => Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(15.0),
-                            child: Column(
+          Expanded(
+            child: FutureBuilder(
+              future: loadData,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return ListView(
+                  children: trip_zone.map((trips) {
+                    return Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(15.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(trips.name),
+                            Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(trips.name),
-                                Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 150,
-                                      child: Image.network(trips.coverimage),
-                                    ),
-                                    Padding(
-                                      padding: EdgeInsets.all(8.0),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text("ประเทศ ${trips.country}"),
-                                          Text(
-                                            "ระยะเวลา ${trips.duration} วัน",
-                                          ),
-                                          Text("ราคา ${trips.price} บาท"),
-
-                                          FilledButton(
-                                            onPressed: () {
-                                              Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      DetailTripPage(
-                                                        idx: trips.idx,
-                                                      ),
-                                                ),
-                                              );
-                                            },
-
-                                            child: Text("รายละเอียดเพิ่มเติม"),
-                                          ),
-                                        ],
+                                SizedBox(
+                                  width: 150,
+                                  child: Image.network(trips.coverimage),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text("ประเทศ ${trips.country}"),
+                                      Text("ระยะเวลา ${trips.duration} วัน"),
+                                      Text("ราคา ${trips.price} บาท"),
+                                      FilledButton(
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  DetailTripPage(
+                                                    idx: trips.idx,
+                                                  ),
+                                            ),
+                                          );
+                                        },
+                                        style: FilledButton.styleFrom(
+                                          minimumSize: Size(150, 50),
+                                        ),
+                                        child: const Text("รายละเอียด"),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
-                          ),
+                          ],
                         ),
-                      )
-                      .toList(),
-                ),
-              );
-            },
+                      ),
+                    );
+                  }).toList(),
+                );
+              },
+            ),
           ),
         ],
       ),

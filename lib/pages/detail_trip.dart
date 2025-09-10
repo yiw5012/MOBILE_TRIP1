@@ -38,60 +38,65 @@ class _DetailTripPageState extends State<DetailTripPage> {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
           }
-          return Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Card(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        tripgetResponse.name,
-                        style: TextStyle(
-                          fontSize: 25,
-                          fontWeight: FontWeight.bold,
+          return SingleChildScrollView(
+            child: Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Card(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(
+                          tripgetResponse.name,
+                          style: TextStyle(
+                            fontSize: 25,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text("ประเทศ ${tripgetResponse.country}"),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(
-                            12.0,
-                          ), // Adjust as needed
-                          child: Image.network(tripgetResponse.coverimage),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text("ประเทศ ${tripgetResponse.country}"),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              12.0,
+                            ), // Adjust as needed
+                            child: Image.network(tripgetResponse.coverimage),
+                          ),
                         ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("ราคา ${tripgetResponse.price}"),
+                            Text("โซน ${tripgetResponse.destinationZone}"),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Text(tripgetResponse.detail),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+
                         children: [
-                          Text("ราคา ${tripgetResponse.price}"),
-                          Text("โซน ${tripgetResponse.destinationZone}"),
+                          FilledButton(
+                            onPressed: () {},
+                            child: Text("จองเลย!!"),
+                          ),
                         ],
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(tripgetResponse.detail),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-
-                      children: [
-                        FilledButton(onPressed: () {}, child: Text("จองเลย!!")),
-                      ],
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),

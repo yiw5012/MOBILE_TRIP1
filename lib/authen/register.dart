@@ -17,6 +17,7 @@ class Registerpage extends StatefulWidget {
 
 class _RegisterpageState extends State<Registerpage> {
   String url = "";
+  TextEditingController imageCtl = TextEditingController();
 
   TextEditingController fullnameCtl = TextEditingController();
   TextEditingController phoneCtl = TextEditingController();
@@ -40,6 +41,20 @@ class _RegisterpageState extends State<Registerpage> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [Text("รูปภาพ")],
+                ),
+              ),
+              TextField(
+                keyboardType: TextInputType.text,
+                controller: imageCtl,
+                decoration: InputDecoration(
+                  border: OutlineInputBorder(borderSide: BorderSide(width: 1)),
+                ),
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Row(
@@ -148,7 +163,8 @@ class _RegisterpageState extends State<Registerpage> {
   }
 
   register() async {
-    if (fullnameCtl.text.isNotEmpty &&
+    if (imageCtl.text.isNotEmpty &&
+        fullnameCtl.text.isNotEmpty &&
         phoneCtl.text.isNotEmpty &&
         emailCtl.text.isNotEmpty &&
         passwordCtl.text.isNotEmpty &&
@@ -158,7 +174,7 @@ class _RegisterpageState extends State<Registerpage> {
           fullname: fullnameCtl.text,
           phone: phoneCtl.text,
           email: emailCtl.text,
-          image: "",
+          image: imageCtl.text,
           password: passwordCtl.text,
         );
         var res = await http.post(
@@ -170,13 +186,29 @@ class _RegisterpageState extends State<Registerpage> {
         CustomerRegisterPostResponse customerRegisterPostResponse =
             customerRegisterPostResponseFromJson(res.body);
         log(customerRegisterPostResponse.message);
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-                TripsPages(cid: customerRegisterPostResponse.id),
-          ),
-        );
+        log(res.statusCode.toString());
+        if (res.statusCode == 200) {
+          showDialog(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text("สมัครสมาชิกสำเร็จ"),
+              actions: [
+                FilledButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            TripsPages(cid: customerRegisterPostResponse.id),
+                      ),
+                    );
+                  },
+                  child: Text("ตกลง"),
+                ),
+              ],
+            ),
+          );
+        }
       } else {
         log("รหัสผ่านไม่ตรงกัน");
       }
